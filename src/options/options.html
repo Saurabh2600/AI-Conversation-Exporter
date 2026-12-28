@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>AI Conversation Exporter — Options</title>
+  <style>
+    body { font: 14px/1.6 ui-sans-serif, system-ui, sans-serif; max-width: 640px; margin: 32px auto; padding: 0 16px; color: #1f2937; }
+    h1 { font-size: 20px; }
+    label { display: block; margin-top: 16px; font-weight: 600; font-size: 13px; }
+    input { width: 100%; padding: 8px 10px; border: 1px solid #d1d5db; border-radius: 8px; margin-top: 4px; font: inherit; }
+    p.help { font-size: 12.5px; color: #6b7280; margin: 6px 0 0; }
+    ol { font-size: 13px; color: #374151; }
+    button { margin-top: 20px; padding: 8px 16px; border: 0; border-radius: 8px; background: #2563eb; color: #fff; font-size: 14px; cursor: pointer; }
+    #status { margin-left: 10px; color: #059669; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <h1>License</h1>
+  <p>Free features (Markdown copy/download) work without a license. <b>Pro</b> unlocks rich text, HTML, and Notion export.</p>
+  <label>License key
+    <input type="text" id="license" placeholder="XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX" />
+  </label>
+  <button id="activate">Activate</button>
+  <a id="buy" href="#" target="_blank" style="margin-left:12px; font-size:13px;">Buy a license →</a>
+  <span id="lic-status"></span>
+  <hr style="margin:28px 0; border:0; border-top:1px solid #e5e7eb;">
+  <h1>Notion export setup (optional)</h1>
+  <p>Markdown and Google Docs exports work without any setup. Direct "Send to Notion" needs your own (free) Notion integration:</p>
+  <ol>
+    <li>Go to <b>notion.so/my-integrations</b> → New integration → copy the <b>Internal Integration Secret</b></li>
+    <li>In Notion, open the page where exports should go → ••• menu → Connections → add your integration</li>
+    <li>Copy that page's ID from its URL (the 32-character string at the end)</li>
+  </ol>
+
+  <label>Notion integration token
+    <input type="password" id="token" placeholder="ntn_... or secret_..." />
+  </label>
+  <label>Parent page ID
+    <input type="text" id="parent" placeholder="e.g. 1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d" />
+  </label>
+  <p class="help">Stored locally in your browser only. Used exclusively for requests to api.notion.com when you click "Send to Notion".</p>
+
+  <button id="save">Save</button><span id="status"></span>
+  <script src="options.js"></script>
+</body>
+</html>

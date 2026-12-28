@@ -1,0 +1,51 @@
+{
+  "manifest_version": 3,
+  "name": "AI Conversation Exporter",
+  "version": "0.4.0",
+  "description": "One-click export of ChatGPT, Gemini, and Claude conversations to Markdown, Notion, or Google Docs with formatting preserved.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "{3e8a1c2d-5b7f-4a90-b1c3-8d2e4f6a1b09}",
+      "strict_min_version": "121.0"
+    }
+  },
+  "permissions": [
+    "storage",
+    "clipboardWrite"
+  ],
+  "host_permissions": [
+    "https://api.notion.com/*",
+    "https://api.lemonsqueezy.com/*"
+  ],
+  "background": {
+    "service_worker": "src/background/worker.js"
+  },
+  "options_ui": {
+    "page": "src/options/options.html",
+    "open_in_tab": true
+  },
+  "action": {
+    "default_title": "AI Conversation Exporter"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*",
+        "https://gemini.google.com/*",
+        "https://claude.ai/*"
+      ],
+      "css": [
+        "src/styles.css"
+      ],
+      "js": [
+        "src/content/html2md.js",
+        "src/content/extract.js",
+        "src/content/exporters.js",
+        "src/content/ui.js",
+        "src/content/main.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

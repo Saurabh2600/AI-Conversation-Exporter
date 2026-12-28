@@ -1,0 +1,122 @@
+/* Toolbar button — inherits the host site's toolbar colors via currentColor */
+.ace-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: transparent;
+  color: currentColor;
+  opacity: 0.75;
+  cursor: pointer;
+  padding: 0;
+}
+.ace-btn-toolbar {
+  all: initial;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+  width: 40px !important;
+  height: 40px !important;
+  min-width: 40px !important;
+  padding: 0 !important;
+  margin: 0 2px !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  background: transparent !important;
+  color: #8ab4f8 !important;
+  cursor: pointer !important;
+  align-self: center !important;
+  vertical-align: middle !important;
+}
+.ace-btn-toolbar:hover {
+  background: rgba(138, 180, 248, 0.15) !important;
+  color: #aecbfa !important;
+}
+.ace-btn-toolbar svg { display: block; }
+@media (prefers-color-scheme: light) {
+  .ace-btn-toolbar { color: #1a73e8 !important; }
+  .ace-btn-toolbar:hover { background: rgba(26, 115, 232, 0.12) !important; color: #1557b0 !important; }
+}
+
+/* Fallback floating button, only if no composer anchor is found */
+.ace-btn-floating {
+  position: fixed;
+  right: 16px;
+  bottom: 96px;
+  z-index: 2147483000;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(138, 180, 248, 0.16);
+  color: #8ab4f8;
+  border: 1px solid rgba(138, 180, 248, 0.35);
+  opacity: 1;
+}
+.ace-btn-floating:hover { background: rgba(138, 180, 248, 0.3); color: #aecbfa; }
+
+.ace-menu[hidden] { display: none !important; }
+.ace-menu {
+  position: fixed;
+  z-index: 2147483001;
+  display: flex;
+  flex-direction: column;
+  width: 250px;
+  padding: 4px;
+  border-radius: 10px;
+  background: rgba(24, 24, 27, 0.97);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+  font: 12px/1.4 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.ace-item {
+  display: flex;
+  align-items: center;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #d4d4d8;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.ace-item:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
+.ace-lbl { display: flex; flex-direction: column; }
+.ace-sub { font-size: 10px; opacity: 0.5; }
+
+.ace-toast {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2147483001;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: rgba(22, 101, 52, 0.95);
+  color: #ecfdf5;
+  max-width: 300px;
+  font: 12px/1.4 ui-sans-serif, system-ui, sans-serif;
+}
+.ace-toast.ace-err { background: rgba(153, 27, 27, 0.95); color: #fef2f2; }
+
+@media (prefers-color-scheme: light) {
+  .ace-menu { background: rgba(255, 255, 255, 0.98); border-color: rgba(0, 0, 0, 0.1); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15); }
+  .ace-item { color: #3f3f46; }
+  .ace-item:hover { background: rgba(0, 0, 0, 0.05); color: #000; }
+  .ace-btn-floating { background: rgba(26, 115, 232, 0.1); color: #1a73e8; border-color: rgba(26, 115, 232, 0.3); }
+}
+
+.ace-item { justify-content: space-between; }
+.ace-pro {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #8ab4f8;
+  border: 1px solid rgba(138, 180, 248, 0.5);
+  border-radius: 4px;
+  padding: 1px 5px;
+  margin-left: 10px;
+}
+@media (prefers-color-scheme: light) {
+  .ace-pro { color: #1a73e8; border-color: rgba(26, 115, 232, 0.45); }
+}
